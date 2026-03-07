@@ -213,6 +213,10 @@ p {
     font-family: var(--font-secondary);
 }
 
+.nav-btn:hover {
+    color: var(--highlight);
+}
+
 .btn-primary {
     background-color: var(--white);
     color: var(--black);
@@ -220,6 +224,13 @@ p {
     border-radius: 1.5rem;
     padding: 0.3rem 1.25rem;
     font-weight: bold;
+    display: inline-flex;     
+    align-items: center;   
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-yellow);
+    color: var(--black)
 }
 
 .btn-secondary {
@@ -228,6 +239,7 @@ p {
     border: 2px solid var(--white);
     border-radius: 1.5rem;
     padding: 0.3rem 1.25rem;
+    text-align: center;
     /* font-weight: bold; */
 }
 

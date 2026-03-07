@@ -274,11 +274,16 @@ p {
 }
 
 .project-img {
-    width: 100%;      
+    width: 100%;    
+    min-height: 440px;  
     max-height: 440px;       
     object-fit: cover;
     object-position: top;
     border-radius: 0.5rem; 
+}
+
+#projects .skills-container p{
+    font-size: 1.25rem;
 }
 
 .research-container {

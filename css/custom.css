@@ -1,0 +1,413 @@
+/* Custom CSS variables */
+:root {
+  --black: #000000;
+  --dark-bg: #0f0e1a;
+  --dark-violet: #141420;
+  --dark-blue: #0f172a;
+  --highlight: #ffff00;
+  --light-yellow: #f4d35e;
+  --dark-yellow: #eab308;
+
+  --white: #ffffff;
+  --gray: #cfdce8;
+  --border-dark: #1a2436;
+  --border-light: #f8fafc;
+
+  --font-primary: 'Consolas', sans-serif;
+  --font-secondary: 'Leelawadee', sans-serif;
+
+}
+
+/* 
+    CUSTOM utility classes 
+*/
+
+/* Text color utilities */
+.text-black { color: var(--black); }
+.text-dark-blue { color: var(--dark-blue); }
+.text-highlight { color: var(--highlight); }
+.text-light-yellow { color: var(--light-yellow); }
+.text-dark-yellow { color: var(--dark-yellow); }
+.text-dark-violet { color: var(--dark-violet); }
+.text-dark-bg { color: var(--dark-bg); }
+.text-white { color: var(--white); }
+.text-gray { color: var(--gray); }
+
+.glow-text {
+    text-shadow:
+        0 0 5px rgba(218, 165, 32, 0.904),
+        0 0 15px rgba(218, 165, 32, 0.836),
+        0 0 30px rgba(218, 165, 32, 0.705);
+}
+
+/* Background color utilities */
+.bg-black { background-color: var(--black); }
+.bg-dark-blue { background-color: var(--dark-blue); }
+.bg-dark-violet { background-color: var(--dark-violet); }
+.bg-highlight { background-color: var(--highlight); display: inline; padding: 0 0.25rem} /* Only used for text contrast */
+.bg-light-yellow { background-color: var(--light-yellow); }
+.bg-dark-yellow { background-color: var(--dark-yellow); }
+.bg-dark-bg { background-color: var(--dark-bg); }
+.bg-white { background-color: var(--white); }
+.bg-gray { background-color: var(--gray); }
+
+/* Font utilities */
+.font-consolas { font-family: var(--font-primary); }
+.font-secondary { font-family: var(--font-secondary); }
+
+h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    font-family: var(--font-primary);
+    margin: 0;
+}
+
+h2 {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: var(--font-primary);
+    margin: 0;
+}
+
+h3 {
+    font-size: 1.8rem;
+    font-family: var(--font-primary);
+    margin: 0;
+}
+
+p {
+    font-size: 1.25rem;
+    font-family: var(--font-primary);
+    margin: 0;
+}
+
+.btn-text {
+    font-size: 1.25rem;
+    font-family: var(--font-secondary);
+    margin: 0;
+}
+
+/* Animations */
+@keyframes sway {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-8px); }
+}
+
+@keyframes spin {
+    0% { --spin-angle: 0deg; } 
+    100% { --spin-angle: 360deg; }
+}
+
+/* Need to use @property since we cant directly mess with CSS variables in animations */
+@property --spin-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+/* Main CSS classes / components */
+.container {
+    max-width: 1300px;
+    padding: 0.5rem;
+}
+
+.rotating-border-yellow {
+    position: relative;
+    padding: 4px;
+    background-color: transparent;
+    isolation: isolate;
+    border-radius: 1.5rem;
+}
+
+.rotating-border-yellow::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background-image: conic-gradient(from var(--spin-angle), var(--black), var(--dark-yellow), var(--light-yellow), var(--highlight), var(--dark-bg), var(--dark-bg), var(--black));
+    border-radius: inherit;
+    z-index: -1;
+    animation: spin 8s linear infinite;
+}
+
+.rotating-border-yellow::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background-image: conic-gradient(from var(--spin-angle), var(--black), var(--dark-yellow), var(--light-yellow), var(--highlight), var(--dark-bg), var(--dark-bg), var(--black));
+    border-radius: inherit;
+    z-index: -2;
+    animation: spin 8s linear infinite;
+    filter: blur(2rem);
+    opacity: 0.7;
+}
+
+/* .rotating-border-light {
+    position: relative;
+    background-color: transparent;
+    isolation: isolate;
+    border-radius: 1rem;
+}
+
+.rotating-border-light::after, .rotating-border-light::before {
+    position: absolute;
+    content: "";
+    border-radius: inherit;
+    inset: -2px;
+    z-index: -1;
+    background-image: conic-gradient(from var(--spin-angle), var(--black), #c1c1c1, var(--white), #c1c1c1, var(--black));
+    animation: spin 8s linear infinite;
+}
+
+.rotating-border-light::before {
+    filter: blur(0.75rem);
+    opacity: 0.8;
+    animation: spin 8s linear infinite;
+} */
+
+.glow-border-dark {
+    position: relative;
+    background-color: transparent;
+    isolation: isolate;
+    border-radius: 1rem;
+    align-self: flex-start;
+}
+
+.glow-border-dark::after {
+    position: absolute;
+    content: "";
+    border-radius: inherit;
+    inset: -2px;
+    z-index: -1;
+    background-color: var(--gray);
+    filter: blur(0.5rem);
+    opacity: 0.8;
+}
+
+.glow-border-light {
+    position: relative;
+    /* padding: 4px; */
+    background-color: transparent;
+    isolation: isolate;
+    border-radius: 1rem;
+}
+
+.glow-border-light::after, .glow-border-light::before {
+    position: absolute;
+    content: "";
+    border-radius: inherit;
+    inset: -2px;
+    z-index: -1;
+    background-image: conic-gradient(from var(--spin-angle), var(--white), #c1c1c1, #828282, #c1c1c1, var(--white));
+    animation: spin 8s linear infinite;
+}
+
+.glow-border-light::before {
+    filter: blur(0.75rem);
+    opacity: 0.8;
+}
+
+.nav-btn {
+    background-color: var(--black);
+    color: var(--white);
+    border: none;
+    font-family: var(--font-secondary);
+}
+
+.btn-primary {
+    background-color: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: 1.5rem;
+    padding: 0.3rem 1.25rem;
+    font-weight: bold;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    border-radius: 1.5rem;
+    padding: 0.3rem 1.25rem;
+    /* font-weight: bold; */
+}
+
+.profile-container {
+    border-radius: 1.5rem;
+    position: relative;
+    padding: 4px 4px 0 4px;
+    background-color: var(--black); /* no background here */
+}
+
+.skills-container {
+    border-radius: 0.5rem; 
+    color: var(--black);
+    padding: 0.25rem 1rem;
+    text-align: center;
+}
+
+.skills-main-container {
+    border-radius: 1rem;
+    background-color: var(--dark-violet);
+    padding: 1.5rem;
+    min-width: 300px;
+}
+
+.project-container {
+    border-radius: 1rem;
+    background-color: var(--dark-bg);
+    padding: 1rem;
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+}
+
+.project-img {
+    width: 100%;      
+    max-height: 440px;       
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.5rem; 
+}
+
+.research-container {
+    border-radius: 1rem;
+    background-color: var(--dark-bg);
+    padding: 1rem;
+    width: 100%;
+}
+
+.research-img {
+    height: 100%;
+    max-width: 45%; 
+    min-width: 45%; 
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.5rem; 
+    object-fit: center;
+}
+
+.social-links-container {
+    display: flex;
+    gap: 1rem; 
+}
+
+.social-links-container a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;      
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-light);
+}
+
+.social-links-container img {
+    width: 80%;        
+    height: 80%;
+    border-radius: 50%;  
+    object-fit: contain;  
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.social-links-container img:hover {
+    transform: scale(1.1);        
+}
+
+.about-container {
+    border: 2px solid var(--border-dark);
+    border-radius: 1rem;
+    position: relative;
+    padding: 4px 4px 0 4px;
+    background-color: var(--black); /* no background here */
+}
+
+/* CSS IDs */
+#logo {
+    display: block;
+    height: 50px;
+    padding-top: 10px;
+}
+
+#top-nav {
+    background-color: var(--black);
+    padding: 2rem 1rem;
+}
+
+#top-nav a {
+    text-decoration: none;
+}
+
+#hero {
+    background-color: var(--black);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#hero a {
+    text-decoration: none;
+}
+#hero .profile-container {
+    padding-top: 2rem;     
+}
+
+#hero-profile {
+  transform-origin: center; 
+  animation: sway 5s linear infinite alternate;
+  
+}
+
+#hero-profile:hover {
+  content: url('../assets/images/profile_revealed.png');
+}
+
+#hero-text {
+    margin-left: 3rem;
+}
+
+#hero-name {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#hero-name:hover {
+    background-color: var(--highlight);
+    color: black;
+}
+
+#skills {
+    background-color: var(--black);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#skills .container {
+    max-width: 1000px;
+}
+
+#projects {
+    background-color: var(--dark-bg);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#research {
+    background-color: var(--black);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#about {
+    background-color: var(--dark-bg);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+#contact {
+    background-color: var(--black);
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+}
+
+#contact a {
+    text-decoration: none;
+}
